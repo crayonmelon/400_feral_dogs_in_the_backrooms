@@ -1,0 +1,11 @@
+Model Information:
+* title:	Retro Horror - Healing Item Pack
+* source:	https://sketchfab.com/3d-models/retro-horror-healing-item-pack-2c6fea8bd48944389ae6d1f22b391f3e
+* author:	josuecandela (https://sketchfab.com/josuecandela)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Retro Horror - Healing Item Pack" (https://sketchfab.com/3d-models/retro-horror-healing-item-pack-2c6fea8bd48944389ae6d1f22b391f3e) by josuecandela (https://sketchfab.com/josuecandela) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

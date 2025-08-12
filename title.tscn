@@ -1,0 +1,89 @@
+[gd_scene load_steps=6 format=3 uid="uid://caor435h3x0fy"]
+
+[ext_resource type="FontFile" uid="uid://d0ahdpppi0yro" path="res://font/AveriaSerifLibre-Regular.ttf" id="1_oyqm6"]
+[ext_resource type="FontFile" uid="uid://80f5vdk0lhte" path="res://addons/windows_95_theme/MS Sans Serif.ttf" id="2_kpexm"]
+
+[sub_resource type="FontVariation" id="FontVariation_3xoar"]
+base_font = ExtResource("1_oyqm6")
+variation_embolden = -0.51
+
+[sub_resource type="FontVariation" id="FontVariation_mom7w"]
+base_font = ExtResource("1_oyqm6")
+variation_embolden = -0.51
+
+[sub_resource type="FontVariation" id="FontVariation_7lgly"]
+base_font = ExtResource("2_kpexm")
+variation_embolden = -0.55
+
+[node name="CanvasLayer" type="CanvasLayer"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="FourHundred" type="RichTextLabel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 377.0
+offset_top = 97.0
+offset_right = 4.0
+offset_bottom = -443.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.523599, 2.485)
+theme_override_colors/default_color = Color(0.91664, 0.91664, 0.91664, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_3xoar")
+theme_override_font_sizes/normal_font_size = 91
+bbcode_enabled = true
+text = "[shake]FOUR HUNDRED 
+"
+autowrap_mode = 0
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="FeralDogs" type="RichTextLabel" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -208.0
+offset_top = 289.0
+offset_right = 392.0
+offset_bottom = 389.0
+grow_horizontal = 2
+scale = Vector2(0.679999, 0.86)
+theme_override_colors/default_color = Color(0.91664, 0.91664, 0.91664, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_mom7w")
+theme_override_font_sizes/normal_font_size = 91
+bbcode_enabled = true
+text = "[shake]FERAL DOGS
+"
+scroll_active = false
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="BACKROOMS" type="RichTextLabel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 377.0
+offset_top = 363.0
+offset_right = -189.295
+offset_bottom = -181.905
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.679999, 0.625)
+theme_override_colors/default_color = Color(0.91664, 0.91664, 0.91664, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_7lgly")
+theme_override_font_sizes/normal_font_size = 46
+bbcode_enabled = true
+text = "[shake]IN    THE    BACKROOMS
+BY   CRAYON   KITERSON"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true

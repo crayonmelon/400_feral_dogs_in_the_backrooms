@@ -1,0 +1,88 @@
+[gd_scene load_steps=12 format=3 uid="uid://bb7y88nkpfy37"]
+
+[ext_resource type="Script" uid="uid://c1epk84i5wpux" path="res://models/feral_dog/feral_dog.gd" id="1_4fnn3"]
+[ext_resource type="PackedScene" uid="uid://cnnf3l5y85hn0" path="res://models/feral_dog/feral dog.glb" id="2_0av4i"]
+[ext_resource type="Texture2D" uid="uid://btv3eh4pd4qti" path="res://models/feral_dog/feral dog_feral_dog_texture.png" id="3_tywwp"]
+[ext_resource type="AudioStream" uid="uid://paq5xxqk14xw" path="res://models/feral_dog/dog.wav" id="4_h34rh"]
+[ext_resource type="Script" uid="uid://dd1q7d4dn4ijn" path="res://models/feral_dog/kill.gd" id="4_t2w5t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tywwp"]
+albedo_texture = ExtResource("3_tywwp")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ia5e8"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2huji"]
+material = SubResource("StandardMaterial3D_ia5e8")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0o5m1"]
+radius = 0.659645
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4fnn3"]
+radius = 20.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h34rh"]
+
+[node name="FeralDog" type="RigidBody3D" groups=["FeralDogs"]]
+collision_layer = 4
+script = ExtResource("1_4fnn3")
+
+[node name="FeralDog" parent="." instance=ExtResource("2_0av4i")]
+transform = Transform3D(-2.73196e-08, 0, -0.625, 0, 0.625, 0, 0.625, 0, -2.73196e-08, 0, -0.726633, 0)
+
+[node name="Armature" parent="FeralDog" index="0"]
+transform = Transform3D(1.74269e-09, -4.36766e-08, -1, -0.999205, -0.039868, -5.86565e-15, -0.039868, 0.999205, -4.37114e-08, -0.0628061, 0.28381, -0.144977)
+
+[node name="Skeleton3D" parent="FeralDog/Armature" index="0"]
+bones/0/position = Vector3(-2.3415, -0.0934251, -3.27404e-07)
+bones/0/rotation = Quaternion(-7.74307e-09, -3.91306e-08, -0.438404, 0.898778)
+bones/1/rotation = Quaternion(-0.0371771, 0.0443979, -0.746674, 0.662664)
+bones/4/rotation = Quaternion(0.0314579, -0.0160114, -0.428857, 0.902683)
+bones/7/rotation = Quaternion(0.360406, -0.0742516, 0.0533061, 0.928306)
+bones/8/position = Vector3(-2.3415, -0.0934251, -3.27404e-07)
+bones/8/rotation = Quaternion(0.494999, -0.504952, -0.494999, -0.504952)
+bones/9/rotation = Quaternion(-5.78428e-08, -0.325933, 0.945393, -6.34614e-08)
+bones/12/rotation = Quaternion(-0.728073, -0.135183, -0.0639721, 0.668986)
+bones/13/rotation = Quaternion(0.550209, 0.0744002, -0.111251, 0.824232)
+bones/14/rotation = Quaternion(0.745, -0.112529, 0.130748, 0.644374)
+bones/15/rotation = Quaternion(-1.51166e-07, -0.54779, 0.836616, -5.24147e-08)
+
+[node name="Cube" parent="FeralDog/Armature/Skeleton3D" index="0"]
+material_override = SubResource("StandardMaterial3D_tywwp")
+
+[node name="AnimationPlayer" parent="FeralDog" index="1"]
+reset_on_save = false
+autoplay = "Hind_legs_walk"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("CapsuleMesh_2huji")
+
+[node name="Area3DKiller" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("4_t2w5t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3DKiller"]
+shape = SubResource("SphereShape3D_0o5m1")
+debug_color = Color(0.945098, 0.0705882, 0, 1)
+
+[node name="Area3DDetect" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3DDetect"]
+shape = SubResource("SphereShape3D_4fnn3")
+debug_color = Color(0.467635, 0.442982, 1, 0.42)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_h34rh")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_h34rh")
+pitch_scale = 0.5
+max_distance = 10.0
+
+[editable path="FeralDog"]

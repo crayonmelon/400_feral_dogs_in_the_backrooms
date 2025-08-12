@@ -1,0 +1,247 @@
+[gd_scene load_steps=22 format=3 uid="uid://3oe0kpdwyj47"]
+
+[ext_resource type="Script" uid="uid://ctlmxf8bl6ec8" path="res://credits.gd" id="1_h30m1"]
+[ext_resource type="Shader" uid="uid://h5ctubfkvkkm" path="res://overlay.gdshader" id="2_3mii5"]
+[ext_resource type="Texture2D" uid="uid://1bf5l4atm0n8" path="res://textures/wallpaper_color.png" id="3_r4875"]
+[ext_resource type="Theme" uid="uid://cnjtetudthuan" path="res://addons/windows_95_theme/save1.tres" id="4_g735x"]
+[ext_resource type="Texture2D" uid="uid://bt4lqt4wcdmfu" path="res://textures/skull/chatting_skull.png" id="5_lnt0k"]
+[ext_resource type="Texture2D" uid="uid://ixk3uw5njbe6" path="res://addons/windows_95_theme/window.png" id="6_604bw"]
+[ext_resource type="Texture2D" uid="uid://7avnfcwnd7yf" path="res://addons/windows_95_theme/close.png" id="7_0343s"]
+[ext_resource type="AudioStream" uid="uid://bxpjasrlmgg6b" path="res://audio/skelly_laugh.ogg" id="8_eh8ii"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hhver"]
+shader = ExtResource("2_3mii5")
+shader_parameter/texture_overlay = ExtResource("3_r4875")
+shader_parameter/scale = 0.2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjvs5"]
+atlas = ExtResource("5_lnt0k")
+region = Rect2(0, 0, 84, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uabdx"]
+atlas = ExtResource("5_lnt0k")
+region = Rect2(84, 0, 84, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dyfl2"]
+atlas = ExtResource("5_lnt0k")
+region = Rect2(168, 0, 84, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tol54"]
+atlas = ExtResource("5_lnt0k")
+region = Rect2(0, 97, 84, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shlk8"]
+atlas = ExtResource("5_lnt0k")
+region = Rect2(84, 97, 84, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0d3jg"]
+atlas = ExtResource("5_lnt0k")
+region = Rect2(168, 97, 84, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32prw"]
+atlas = ExtResource("5_lnt0k")
+region = Rect2(0, 194, 84, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbevv"]
+atlas = ExtResource("5_lnt0k")
+region = Rect2(84, 194, 84, 97)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_atwpt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjvs5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uabdx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dyfl2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tol54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shlk8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0d3jg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_32prw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbevv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]
+
+[sub_resource type="Animation" id="Animation_ixmdw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(576, 324)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_7bjr0"]
+resource_name = "appear"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(576, 800), Vector2(576, 324)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7c6a3"]
+_data = {
+&"RESET": SubResource("Animation_ixmdw"),
+&"appear": SubResource("Animation_7bjr0")
+}
+
+[node name="Control" type="CanvasLayer"]
+layer = 4
+script = ExtResource("1_h30m1")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Control"]
+texture_filter = 1
+material = SubResource("ShaderMaterial_hhver")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -109.0
+offset_right = 200.0
+offset_bottom = 109.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_g735x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control/Panel"]
+position = Vector2(42.5, 169.704)
+scale = Vector2(0.964286, 0.924847)
+sprite_frames = SubResource("SpriteFrames_atwpt")
+autoplay = "default"
+frame_progress = 0.143043
+
+[node name="Label" type="Label" parent="Control/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 39.0
+offset_right = -5.0
+offset_bottom = -79.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "Alive Dogs by: Enemy
+
+Potatoe Player Models by: Micah"
+horizontal_alignment = 1
+autowrap_mode = 2
+justification_flags = 171
+
+[node name="Button" type="Button" parent="Control/Panel"]
+layout_mode = 0
+offset_left = 297.0
+offset_top = 182.0
+offset_right = 396.0
+offset_bottom = 214.0
+text = "Okie!"
+
+[node name="TextureRect" type="TextureRect" parent="Control/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -3.0
+offset_bottom = -199.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_604bw")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Control/Panel/TextureRect"]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 135.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Credits"
+vertical_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="Control/Panel/TextureRect"]
+layout_mode = 0
+offset_left = 378.0
+offset_right = 395.0
+offset_bottom = 17.0
+texture_normal = ExtResource("7_0343s")
+stretch_mode = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_7c6a3")
+}
+autoplay = "appear"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_eh8ii")
+autoplay = true

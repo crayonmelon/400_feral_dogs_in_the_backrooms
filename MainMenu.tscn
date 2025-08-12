@@ -1,0 +1,488 @@
+[gd_scene load_steps=25 format=3 uid="uid://bo2w6b8p4urwk"]
+
+[ext_resource type="Script" uid="uid://bdojvvquaes7k" path="res://main_menu.gd" id="1_7r1g0"]
+[ext_resource type="FontFile" uid="uid://d0ahdpppi0yro" path="res://font/AveriaSerifLibre-Regular.ttf" id="1_h7a2f"]
+[ext_resource type="PackedScene" uid="uid://c23k4qii2com1" path="res://dog_roll.tscn" id="1_i26rj"]
+[ext_resource type="Script" uid="uid://bns1dbvbswyw3" path="res://spawn_dog.gd" id="2_eiy7p"]
+[ext_resource type="FontFile" uid="uid://80f5vdk0lhte" path="res://addons/windows_95_theme/MS Sans Serif.ttf" id="2_iwfq2"]
+[ext_resource type="AudioStream" uid="uid://d4lampqj1npfb" path="res://audio/barkshot_rabid_shell.ogg" id="4_qoqlk"]
+[ext_resource type="AudioStream" uid="uid://dj0f1c6khidho" path="res://audio/four_hundred.mp3" id="7_cqjrg"]
+[ext_resource type="AudioStream" uid="uid://bj4dghxrsl3c4" path="res://audio/714698__robo9418__loud-thunder-clap.wav" id="8_e2xy7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qoqlk"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_iwfq2"]
+sky_material = SubResource("ProceduralSkyMaterial_qoqlk")
+
+[sub_resource type="Environment" id="Environment_7r1g0"]
+background_mode = 2
+sky = SubResource("Sky_iwfq2")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="FontVariation" id="FontVariation_iwfq2"]
+base_font = ExtResource("1_h7a2f")
+variation_embolden = -0.51
+
+[sub_resource type="FontVariation" id="FontVariation_cqjrg"]
+base_font = ExtResource("1_h7a2f")
+variation_embolden = -0.51
+
+[sub_resource type="FontVariation" id="FontVariation_7r1g0"]
+base_font = ExtResource("2_iwfq2")
+variation_embolden = -0.55
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_qoqlk"]
+viewport_path = NodePath("Node3D/SubViewport")
+
+[sub_resource type="FontVariation" id="FontVariation_e2xy7"]
+base_font = ExtResource("2_iwfq2")
+variation_embolden = -0.3
+
+[sub_resource type="QuadMesh" id="QuadMesh_eiy7p"]
+size = Vector2(73.075, 100)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_h7a2f"]
+data = PackedVector3Array(36.5375, -50, 0, -36.5375, -50, 0, 36.5375, 50, 0, -36.5375, -50, 0, -36.5375, 50, 0, 36.5375, 50, 0)
+
+[sub_resource type="Animation" id="Animation_eiy7p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 24, -42.4405)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 3.14159, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_i26rj"]
+resource_name = "loop"
+loop_mode = 2
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-33.13, 24, -42.44), Vector3(28.3, 24, -42.44)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 2.61799, 0), Vector3(0, 3.66519, 0), Vector3(0, 2.61799, 0), Vector3(0, 3.66519, 0), Vector3(0, 2.61799, 0), Vector3(0, 3.66519, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.299486, 0.309486, 0.771826, 0.782631, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [true],
+"method": &"set_active"
+}, {
+"args": [true],
+"method": &"set_active"
+}, {
+"args": [false],
+"method": &"set_active"
+}, {
+"args": [false],
+"method": &"set_active"
+}, {
+"args": [true],
+"method": &"set_active"
+}, {
+"args": [true],
+"method": &"set_active"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eiy7p"]
+_data = {
+&"RESET": SubResource("Animation_eiy7p"),
+&"loop": SubResource("Animation_i26rj")
+}
+
+[sub_resource type="Animation" id="Animation_7r1g0"]
+resource_name = "opening"
+length = 12.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/VBoxContainer/Start:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 9.96667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/VBoxContainer/Credits:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 9.96667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimationPlayer/AudioStreamPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("7_cqjrg")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
+tracks/3/type = "audio"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimationPlayer/AudioStreamPlayer2")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 2.3496,
+"stream": ExtResource("8_e2xy7")
+}],
+"times": PackedFloat32Array(4.33333)
+}
+tracks/3/use_blend = true
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(9.93333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AudioStreamPlayer:volume_db")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(10, 11.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-80.0, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 4.36667, 4.4, 6.23333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_cqjrg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/VBoxContainer/Start:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/VBoxContainer/Credits:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AudioStreamPlayer:volume_db")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e2xy7"]
+_data = {
+&"RESET": SubResource("Animation_cqjrg"),
+&"opening": SubResource("Animation_7r1g0")
+}
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7r1g0")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_7r1g0")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="FourHundred" type="RichTextLabel" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 377.0
+offset_top = 97.0
+offset_right = 4.0
+offset_bottom = -443.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.523599, 2.485)
+theme_override_colors/default_color = Color(0.91664, 0.91664, 0.91664, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_iwfq2")
+theme_override_font_sizes/normal_font_size = 91
+bbcode_enabled = true
+text = "[shake]FOUR HUNDRED 
+"
+autowrap_mode = 0
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="FeralDogs" type="RichTextLabel" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -208.0
+offset_top = 289.0
+offset_right = 392.0
+offset_bottom = 389.0
+grow_horizontal = 2
+scale = Vector2(0.679999, 0.86)
+theme_override_colors/default_color = Color(0.91664, 0.91664, 0.91664, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_cqjrg")
+theme_override_font_sizes/normal_font_size = 91
+bbcode_enabled = true
+text = "[shake]FERAL DOGS
+"
+scroll_active = false
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="BACKROOMS" type="RichTextLabel" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 377.0
+offset_top = 363.0
+offset_right = -189.295
+offset_bottom = -181.905
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.679999, 0.625)
+theme_override_colors/default_color = Color(0.91664, 0.91664, 0.91664, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_7r1g0")
+theme_override_font_sizes/normal_font_size = 46
+bbcode_enabled = true
+text = "[shake]IN    THE    BACKROOMS
+BY   CRAYON   KITERSON"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_qoqlk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -66.5
+offset_top = -156.635
+offset_right = 66.5
+offset_bottom = -28.635
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Start" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_e2xy7")
+theme_override_font_sizes/font_size = 32
+text = "START"
+
+[node name="Credits" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_e2xy7")
+theme_override_font_sizes/font_size = 32
+text = "CREDITS"
+
+[node name="Exit" type="Button" parent="CanvasLayer/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_e2xy7")
+theme_override_font_sizes/font_size = 32
+text = "EXIT"
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="Dog" parent="Node3D" instance=ExtResource("1_i26rj")]
+transform = Transform3D(1, 0, 0, 0, -0.707107, -0.707107, 0, 0.707107, -0.707107, 0, -7, 21)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, -1, -1)
+visible = false
+mesh = SubResource("QuadMesh_eiy7p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Node3D/MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_h7a2f")
+
+[node name="SubViewport" type="SubViewport" parent="Node3D"]
+transparent_bg = true
+
+[node name="Camera3D" type="Camera3D" parent="Node3D/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.888104, 0.459642, 0, -0.459642, 0.888104, 2.52, 7.27398, 3.759)
+fov = 89.1
+size = 20.0
+
+[node name="Spawner" type="Node3D" parent="Node3D"]
+transform = Transform3D(-1, 0, 2.53518e-06, 0, 1, 0, -2.53518e-06, 0, -1, 0, 24, -42.4405)
+script = ExtResource("2_eiy7p")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node3D/Spawner"]
+libraries = {
+&"": SubResource("AnimationLibrary_eiy7p")
+}
+autoplay = "loop"
+
+[node name="Timer" type="Timer" parent="Node3D/Spawner"]
+wait_time = 0.01
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_qoqlk")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_e2xy7")
+}
+autoplay = "opening"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AnimationPlayer"]
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="AnimationPlayer"]

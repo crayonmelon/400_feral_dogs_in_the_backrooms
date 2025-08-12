@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://2u62rum25fly"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_eewdo"]
+
+[node name="Node3D" type="CharacterBody3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_eewdo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhq86rhk7ysui"]
+
+[ext_resource type="PackedScene" uid="uid://cmer4d3em7bhf" path="res://floor.tscn" id="1_37kl0"]
+[ext_resource type="PackedScene" uid="uid://qbpf82pbfnnb" path="res://player.tscn" id="2_8uh7m"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Node3D" parent="." instance=ExtResource("1_37kl0")]
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("2_8uh7m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35835, 0)

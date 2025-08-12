@@ -1,0 +1,181 @@
+[gd_scene load_steps=17 format=3 uid="uid://twiasclfwgww"]
+
+[ext_resource type="Script" uid="uid://0k3b1o8jjgg1" path="res://scripts/victim/victim.gd" id="1_l66yr"]
+[ext_resource type="Script" uid="uid://c4pcn1et50x5q" path="res://scripts/victim/modulate.gd" id="3_8axeo"]
+[ext_resource type="PackedScene" uid="uid://bej2uy33a5s4x" path="res://scenes/victim/potatoe_people.tscn" id="3_q0tt7"]
+[ext_resource type="Shader" uid="uid://cmn1gcpuusjn" path="res://scenes/shaders/CRT.gdshader" id="4_78clm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2huji"]
+radius = 0.91713
+height = 2.44549
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8axeo"]
+shading_mode = 0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_d4k25"]
+material = SubResource("StandardMaterial3D_8axeo")
+radius = 1.0
+height = 3.0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q0tt7"]
+animation = &"root|dancey dance"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_78clm"]
+animation = &"root|walkcycle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xduwh"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7o7uq"]
+xfade_time = 0.5
+advance_mode = 2
+advance_expression = "current_state == victim_states.observe"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7iwyr"]
+xfade_time = 0.5
+advance_mode = 2
+advance_expression = "current_state == victim_states.wander || current_state == victim_states.exit"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_86aoc"]
+states/Start/position = Vector2(184, 124)
+"states/root|dancey dance/node" = SubResource("AnimationNodeAnimation_q0tt7")
+"states/root|dancey dance/position" = Vector2(575, 124)
+states/root|walkcycle/node = SubResource("AnimationNodeAnimation_78clm")
+states/root|walkcycle/position = Vector2(363, 124)
+transitions = ["Start", "root|walkcycle", SubResource("AnimationNodeStateMachineTransition_xduwh"), "root|walkcycle", "root|dancey dance", SubResource("AnimationNodeStateMachineTransition_7o7uq"), "root|dancey dance", "root|walkcycle", SubResource("AnimationNodeStateMachineTransition_7iwyr")]
+graph_offset = Vector2(-122, 27)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_qy4af"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ipkv1"]
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_86aoc")
+nodes/StateMachine/position = Vector2(40, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_qy4af")
+nodes/TimeScale/position = Vector2(320, 80)
+nodes/output/position = Vector2(500, 120)
+node_connections = [&"TimeScale", 0, &"StateMachine", &"output", 0, &"TimeScale"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xduwh"]
+shader = ExtResource("4_78clm")
+shader_parameter/wiggle = 0.03
+shader_parameter/wiggle_speed = 25.0
+shader_parameter/smear = 1.0
+shader_parameter/blur_samples = 15
+
+[node name="Victim" type="CharacterBody3D" groups=["Victims"]]
+collision_layer = 2
+script = ExtResource("1_l66yr")
+visit_duration_range = Vector2(30, 60)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.19586, 0)
+shape = SubResource("CapsuleShape3D_2huji")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+height = 3.0
+radius = 1.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-0.95852, -0.0609294, 0.278439, -0.057125, 0.99813, 0.0217643, -0.279244, 0.00495557, -0.960208, 0.17807, 1.02189, -0.820086)
+fov = 84.0
+
+[node name="fakeCamera" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.586, 0)
+
+[node name="DebugText" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1888, 0)
+billboard = 1
+text = "wander"
+font_size = 167
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.696684, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_d4k25")
+surface_material_override/0 = SubResource("StandardMaterial3D_8axeo")
+script = ExtResource("3_8axeo")
+
+[node name="StuckTimer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="MeshHolder" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -0.525, 0)
+
+[node name="mesh" parent="MeshHolder" instance=ExtResource("3_q0tt7")]
+
+[node name="Skeleton3D" parent="MeshHolder/mesh/root" index="0"]
+bones/0/position = Vector3(-9.59094e-13, 0.00185695, 0.771924)
+bones/0/rotation = Quaternion(0.659199, 0.0106645, 0.0101908, 0.751824)
+bones/1/rotation = Quaternion(0.17617, -0.235522, 0.00416384, 0.95576)
+bones/2/rotation = Quaternion(-0.12136, 0.0104826, -0.0100947, 0.992502)
+bones/3/position = Vector3(-5.36442e-09, 0.164045, -4.84288e-09)
+bones/3/rotation = Quaternion(-0.0115957, 0.133812, -0.00770539, 0.990909)
+bones/4/position = Vector3(-0.00655634, 0.280564, -0.0298688)
+bones/4/rotation = Quaternion(-0.415903, 0.507259, 0.496098, 0.568858)
+bones/5/rotation = Quaternion(-0.459685, 0.220236, 0.469385, 0.721016)
+bones/6/rotation = Quaternion(6.8007e-08, 0.228317, -1.35481e-07, 0.973587)
+bones/7/rotation = Quaternion(3.89885e-08, 5.96878e-08, 0.00212823, 0.999998)
+bones/8/rotation = Quaternion(-4.42585e-08, -0.238109, -1.03026e-07, 0.971238)
+bones/9/rotation = Quaternion(0.189968, -0.130492, 0.340954, 0.911391)
+bones/10/position = Vector3(0.00616141, 0.280564, -0.0299528)
+bones/10/rotation = Quaternion(-0.41917, -0.503492, -0.493341, 0.572195)
+bones/11/rotation = Quaternion(-0.576722, -0.136689, 0.311158, 0.742892)
+bones/12/rotation = Quaternion(-2.82502e-07, 0.147223, -3.26937e-08, 0.989103)
+bones/13/rotation = Quaternion(-5.06696e-07, -2.54536e-08, -0.00214952, 0.999998)
+bones/14/rotation = Quaternion(-3.09701e-08, 0.248586, 1.69309e-08, 0.96861)
+bones/15/rotation = Quaternion(-0.172655, 0.252207, -0.00228216, 0.952143)
+bones/16/position = Vector3(0.129946, -0.00581607, -0.0008494)
+bones/16/rotation = Quaternion(0.784461, 0.261806, 0.517583, 0.219514)
+bones/17/rotation = Quaternion(4.81314e-08, 0.0601018, 1.00856e-07, 0.998192)
+bones/18/rotation = Quaternion(1.34576e-07, 7.8037e-08, 0.233416, 0.972377)
+bones/19/rotation = Quaternion(-0.407098, -0.526397, 0.544049, -0.511066)
+bones/20/rotation = Quaternion(-0.117446, 0.990733, 0.0665835, 0.0148615)
+bones/21/rotation = Quaternion(5.10834e-08, 0.0166728, 8.72683e-08, 0.999861)
+bones/22/position = Vector3(-0.129946, -0.00581606, -0.000847559)
+bones/22/rotation = Quaternion(0.831402, -0.0212853, -0.534111, -0.1518)
+bones/23/rotation = Quaternion(-1.42754e-08, -0.0251703, 4.87274e-08, 0.999683)
+bones/24/rotation = Quaternion(-1.74333e-10, 1.01599e-08, -0.188345, 0.982103)
+bones/25/rotation = Quaternion(0.476785, -0.418278, 0.655746, 0.409534)
+bones/26/rotation = Quaternion(0.118235, 0.987119, -0.107617, 0.00589658)
+bones/27/rotation = Quaternion(2.6826e-08, -0.0259418, -1.07446e-09, 0.999664)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="MeshHolder/mesh/root/Skeleton3D" index="5"]
+transform = Transform3D(0.986502, 0.0595066, -0.152556, -0.15376, 0.0161822, -0.987976, -0.0563224, 0.998097, 0.0251135, -0.0167491, -0.0207833, 1.47752)
+bone_name = "head.x"
+bone_idx = 3
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="MeshHolder/mesh/root/Skeleton3D/BoneAttachment3D"]
+transform = Transform3D(0.991735, 0.00312793, -0.128265, -0.00449686, 0.999936, -0.0103843, 0.128224, 0.0108754, 0.991686, -0.0401499, 0.0467068, 0.816044)
+remote_path = NodePath("../../../../../../Camera3D")
+
+[node name="AnimationPlayer" parent="MeshHolder/mesh" index="1"]
+speed_scale = 10.0
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../MeshHolder/mesh")
+tree_root = SubResource("AnimationNodeBlendTree_ipkv1")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../MeshHolder/mesh/AnimationPlayer")
+parameters/TimeScale/scale = 2.0
+
+[node name="Control" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control"]
+material = SubResource("ShaderMaterial_xduwh")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[editable path="MeshHolder/mesh"]

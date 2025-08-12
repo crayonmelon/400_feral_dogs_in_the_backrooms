@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=4 uid="uid://jsvd207n2lkw"]
+
+[ext_resource type="Texture2D" uid="uid://b0dt8a5dwr2f3" path="res://models/retro_horror_-_healing_item_pack/textures/GreenHerbBaked.001_baseColor.png" id="1_q66yg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xofao"]
+resource_name = "GreenHerbBaked.001"
+transparency = 2
+alpha_scissor_threshold = 0.1
+alpha_antialiasing_mode = 0
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("1_q66yg")
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_y2dgw"]
+_surfaces = [{
+"aabb": AABB(-70.7107, -70.7107, -310.555, 141.421, 141.421, 310.858),
+"format": 34896613377,
+"index_count": 96,
+"index_data": PackedByteArray("AAAOAAEAAAAPAA4ADwAKAA4ADwAQAAoADgAKABEAEAARAAoAAQAOABEAEgAQAA8AEAASABEAEgAPAAAAEgALABEAAQARAAsAEwASAAAAEgATAAsAAQALAAwAEwAMAAsAEwAUAAwAFAATAAAAFAAVAAwAFgAAAAEAFAAAABYAFwABAAwADAAVABcAFgABABcAFAANABUAFgANABQADQAXABUADQAWABcAAgADAAQAAgAFAAMABgAHAAgABgAJAAcA"),
+"lods": [25.3331, PackedByteArray("AAAKAAEAAQAKAAsAAAALAAoAAQALAAwAAAAMAAsADQABAAwADQAAAAEAAAANAAwAAgADAAQAAgAFAAMABgAHAAgABgAJAAcA"), 40.7433, PackedByteArray("AAAAAAEAAAABAAEAAgADAAQAAgAFAAMABgAHAAgABgAJAAcA")],
+"name": "GreenHerbBaked.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/39bWf//AAD/f/45gM4AAAAA///YzgAA/v8AAAAAAAD//wAA2M4AAAAA/v8AAAAAAAAAANjOAAD+//7/AAAAAP7////YzgAAAAAAAAAAAAAAxv9/gM4AAP9/AMaAzgAAf05/sYDOAABbWf9///8AAH+xf06AzgAAUpusZP//AACjpv9///8AAH+xf7GAzgAAUptSm///AAD/f6Om//8AAKxkUpv//wAA/jn/f4DOAACsZKxk//8AAH9Of06AzgAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_t2ehw"]
+resource_name = "Sketchfab_Scene_Object_1"
+_surfaces = [{
+"aabb": AABB(-70.7107, -70.7107, -310.555, 141.421, 141.421, 310.858),
+"attribute_data": PackedByteArray("fntLBoIFSwZ+e05fggVOX5l/RmO0+yL/tPtGY5l/Iv9+A0ZjmX8i/5l/RmN+AyL//11OX4BATl/BMU5fASNLBr7Ny1q+zZcG+a/sEtj3sTC/bE5fv2xLBv9dSwZAT05fQE9LBoBASwbBMUsGASNOX0IUTl9CFEsGpKOxMPmvdk6D6+wSg+t2Tl2Q8lUCjkRQXZCXSgqWTVgKljxIuJuXSrib8lUTnkRQ"),
+"format": 34896613399,
+"index_count": 96,
+"index_data": PackedByteArray("AAAUAAIAAAAVABQAFQAMABQAFQAWAAwAFgAXAAwAFgAYABcAGAANABcAGAAZAA0AGQAOAA0AGQAaAA4AGgAbAA4AGgAPABsADwAcABsADwAdABwAHQADABwAHQABAAMABAAFAAYABAAHAAUACAAJAAoACAALAAkAEgAeAB8AHwAQABIAEAARABIAEAAgABEAEAAhACAAIQATACAAIgAjACQAJAAlACIAJAAmACUAJgAnACUAJwAoACUAJwApACgA"),
+"lods": [25.3331, PackedByteArray("AAAMAAIAAAANAAwAAAAOAA0AAAAPAA4ADwADAA4ADwABAAMABAAFAAYABAAHAAUACAAJAAoACAALAAkAEAARABIAEAATABEA"), 40.7433, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABAAHAAUACAAJAAoACAALAAkA")],
+"material": SubResource("StandardMaterial3D_xofao"),
+"name": "GreenHerbBaked.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 42,
+"vertex_data": PackedByteArray("/39bWf//KQv/f1tZ//8pC/9//jmAzjwE/3/+OYDOPAQAAP//2M4COv7/AAAAAAI6//8AANjOAjoAAP7/AAACOgAAAADYzgI6/v/+/wAAAjr+////2M4COgAAAAAAAAI6AMb/f4DOvxz/fwDGgM6aKX9Of7GAziomW1n/f///hzr/f/45gM4AAP9/AMaAzgAAf05/sYDOAAAAxv9/gM4AAH+xf06AzlQPUpusZP//rB2jpv9///+HOn+xf7GAzismUptSm///VFT/f6Om//95YaxkUpv//1RU/jn/f4DOvxx/Tn9OgM5UD6xkrGT//6wd/jn/f4DOAAB/Tn9OgM4AAH+xf7GAzgAAf7F/ToDOAACsZKxk//8AgFtZ/3///wCArGRSm///AID/f1tZ//8AgP9/o6b//wCAUptSm///AIBSm6xk//8AgKOm/3///wCA23pTXasi2vrHTMj3yXc3MwDGAGMAxgBjAMYAYwDGAGP/4v25/+L9uf/i/bn/4v25/rEATv7/AIDK3z6y0uPT4////3////9//v//f/7//3/amio/ZY2oXyuc02PAzcpf3bODav3/AICD6iDM/83/zSm/JOWn35ny/v//f/7//3/+//9//v//f/9/////f////3////9/////f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_y2dgw")
+
+[node name="herb" type="Node3D"]
+
+[node name="HerbPot_1" type="Node3D" parent="."]
+transform = Transform3D(0.01, 0, 0, 0, -1.68587e-09, -0.01, 0, 0.01, -1.68587e-09, 0, -1, 0)
+
+[node name="Object_6" type="MeshInstance3D" parent="HerbPot_1"]
+mesh = SubResource("ArrayMesh_t2ehw")
+skeleton = NodePath("")
