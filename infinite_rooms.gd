@@ -127,7 +127,7 @@ func update_player_location(val:int) -> void:
 	current_room = val
 	room_counter.text = "[wave]Rooms: "+ str(current_room)
 	
-	print("I am in room:", val)
+	#print("I am in room:", val)
 	room_length = 2
 	
 	if current_room%2 == 0 and all_floors[all_floors.size() -1].room_number <= current_room+room_length:
@@ -146,5 +146,5 @@ func remove_rooms() -> void:
 	
 	for floor in floor_inst.slice(0,2):
 		
-		print("room number for deleting ",floor.room_number)
+		#print("room number for deleting ",floor.room_number)
 		floor.queue_free()

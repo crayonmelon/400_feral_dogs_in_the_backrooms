@@ -1862,16 +1862,18 @@ mesh = SubResource("ArrayMesh_25rph")
 skin = SubResource("Skin_m7fit")
 
 [node name="PhysicalBone3D" type="PhysicalBone3D" parent="potatofuniraccoonpink/root/Skeleton3D"]
-transform = Transform3D(-0.0011983, -0.761665, 0.64797, 0.999998, -2.484e-05, 0.00182011, -0.00137022, 0.647971, 0.761664, -0.00701169, -0.13278, 1.47927)
+transform = Transform3D(-0.0011983, -0.761665, 0.64797, 0.999998, -2.4773e-05, 0.00182019, -0.00137033, 0.647971, 0.761664, -0.00701169, -0.13278, 1.47927)
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25137, 0.00127823, -0.000333121)
-body_offset = Transform3D(1, -2.93233e-05, -1.14178e-05, 2.92668e-05, 1, 9.1574e-06, 1.13929e-05, -9.25441e-06, 1, -0.25137, -0.00128558, 0.000330269)
+body_offset = Transform3D(1, -2.92938e-05, -1.13751e-05, 2.92669e-05, 1, 8.97871e-06, 1.13929e-05, -9.13508e-06, 1, -0.25137, -0.00128558, 0.000330269)
 bone_name = "shoulder.r"
 
 [node name="SpotLight3D" type="SpotLight3D" parent="potatofuniraccoonpink/root/Skeleton3D/PhysicalBone3D"]
 transform = Transform3D(-0.461202, -0.0331492, 0.886676, 0.728325, 0.55662, 0.399646, -0.506789, 0.830106, -0.232571, -0.147774, 0.255944, -0.118732)
+light_color = Color(0.999999, 0.990735, 0.589614, 1)
 light_energy = 3.0
 light_projector = ExtResource("8_urp6f")
 shadow_enabled = true
+shadow_blur = 4.333
 spot_range = 53.0508
 spot_attenuation = -0.25
 spot_angle = 47.54
@@ -1923,3 +1925,9 @@ libraries = {
 [node name="AudioStreamPlayerFeet" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("14_bwjto")
 autoplay = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0488403, 0.612904)
+light_color = Color(0.742328, 0.615791, 0.245872, 1)
+omni_range = 1.60449
+omni_attenuation = 0.237

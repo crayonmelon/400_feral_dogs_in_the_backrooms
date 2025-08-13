@@ -1,9 +1,10 @@
-[gd_scene load_steps=25 format=3 uid="uid://d28shjqhrkhh0"]
+[gd_scene load_steps=26 format=3 uid="uid://d28shjqhrkhh0"]
 
 [ext_resource type="Script" uid="uid://ck4ntuiexnw4r" path="res://popup_skelly.gd" id="1_vtcd0"]
 [ext_resource type="Shader" uid="uid://h5ctubfkvkkm" path="res://overlay.gdshader" id="2_bybig"]
 [ext_resource type="Texture2D" uid="uid://1bf5l4atm0n8" path="res://textures/wallpaper_color.png" id="3_hxywc"]
 [ext_resource type="Theme" uid="uid://cnjtetudthuan" path="res://addons/windows_95_theme/save1.tres" id="4_0celu"]
+[ext_resource type="Script" uid="uid://w1ok4uoxfdy2" path="res://panel.gd" id="5_bybig"]
 [ext_resource type="Texture2D" uid="uid://bt4lqt4wcdmfu" path="res://textures/skull/chatting_skull.png" id="5_l6as3"]
 [ext_resource type="Texture2D" uid="uid://ixk3uw5njbe6" path="res://addons/windows_95_theme/window.png" id="6_gpkn3"]
 [ext_resource type="Texture2D" uid="uid://7avnfcwnd7yf" path="res://addons/windows_95_theme/close.png" id="7_jsukc"]
@@ -139,6 +140,21 @@ _data = {
 &"appear": SubResource("Animation_7bjr0")
 }
 
+[sub_resource type="Animation" id="Animation_bybig"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Control/Panel/Label:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
 [sub_resource type="Animation" id="Animation_vtcd0"]
 resource_name = "show_text"
 length = 1.5
@@ -153,21 +169,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 1.0]
-}
-
-[sub_resource type="Animation" id="Animation_bybig"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Control/Panel/Label:visible_ratio")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bybig"]
@@ -206,6 +207,7 @@ offset_bottom = 109.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("4_0celu")
+script = ExtResource("5_bybig")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control/Panel"]
 position = Vector2(42.5, 169.704)

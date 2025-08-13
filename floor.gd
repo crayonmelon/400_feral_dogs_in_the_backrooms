@@ -3,7 +3,7 @@ class_name floor extends Node3D
 @export var curve :Curve
 
 var dialogue: Dictionary[int, String] = {
-	0: "Hey there boyo, girlo, or theyo, welcome to the backrooms!!!\n *feral dog spawns behind player*",
+	0: "Hey there boyo, girlo, or theyo, welcome to the backrooms!!!",
 	3: "oh no!!! fucK!!!!! a feral dog!!!! We gotta get you outta here!",
 	10: "Your doing a great job!!! did you know you can use SHIFT to sprint!!! its useful, and can even defeat dogs, but it uses some of your health!!! YIKES!!!!!",
 	20: "Wow, 20 whole rooms??? thats so many... and youre working up quite a sweat running away from those dogs... oh my.",
@@ -36,6 +36,7 @@ const POPUP_SKELLY = preload("res://popup_skelly.tscn")
 
 @onready var light_fixture: MeshInstance3D = $LightFixture
 @onready var herb: Node3D = $herb
+@onready var penis_inpector: Node3D = $penis_inpector
 @onready var player_detector_area_for_love: Area3D = $PlayerDetectorAreaForLove
 
 
@@ -72,10 +73,11 @@ func walls(type: floor_dir_type) -> void:
 func random_spawn() -> void: 
 	light_fixture.hide()
 	herb.hide()
+	penis_inpector.hide()
 	herb.process_mode = Node.PROCESS_MODE_DISABLED
 	
-	if randi_range(0,3) == 0:
-		light_fixture.show()
+	#if randi_range(0,3) == 0:
+		#light_fixture.show()
 
 	if randi_range(0,5) == 0:
 		herb.show()
@@ -112,6 +114,9 @@ func spawn_popup_spawner() -> void:
 		return
 	
 	if room_number == 99:return
+	
+	if room_number == 100:
+		penis_inpector.show()
 	
 	if room_number == 0:
 		player_detector_area_for_love.queue_free()

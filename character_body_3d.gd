@@ -2,7 +2,7 @@ class_name victim extends CharacterBody3D
 
 const POPUP = preload("res://popup.tscn")
 
-var health = 3
+var health = 100
 var dead = false
 @onready var infinite_rooms: Node3D = $".."
 
@@ -16,23 +16,36 @@ var dead = false
 
 @onready var audio_stream_player_feet: AudioStreamPlayer3D = $AudioStreamPlayerFeet
 
-var SPEED = .15
+var SPEED = 5
+var SPRINT_DRAIN = 4
 const JUMP_VELOCITY = 4.5
 
 var actual_speed = 3
 var sprinting: bool = false
-
+var fps_lock : bool = false
 func _ready() -> void:
 	remote_transform_3d.remote_path = camera.get_path()
 	healthbar.value = health
 
 func _physics_process(delta: float) -> void:
-	
+	if Input.is_action_just_pressed("plus"):
+		fps_lock = !fps_lock
+		if fps_lock:
+			Engine.set_max_fps(30)
+		else:
+			Engine.set_max_fps(0)
+	if health == 0:
+		kill_player()
+	print(dead)
 	if Input.is_action_pressed("SPRINT"):
-		animation_player.speed_scale = 4
-		actual_speed = 9
-		sprinting = true
-		audio_stream_player_feet.volume_db = .0
+		if !dead && animation_player.current_animation == "root|walkcycle":
+			animation_player.speed_scale = 4
+			health = move_toward(health, 0, SPRINT_DRAIN *delta)
+			health = clamp(health,0,100)
+			healthbar.value = health
+			actual_speed = 9
+			sprinting = true
+			audio_stream_player_feet.volume_db = .0
 	else: 
 		animation_player.speed_scale = 1
 		actual_speed = 3
@@ -56,11 +69,11 @@ func _physics_process(delta: float) -> void:
 
 	
 	if direction:
-		velocity.x = move_toward(velocity.x, direction.x*actual_speed, SPEED)
-		velocity.z = move_toward(velocity.z, direction.z*actual_speed, SPEED)
+		velocity.x = move_toward(velocity.x, direction.x*actual_speed, SPEED *delta)
+		velocity.z = move_toward(velocity.z, direction.z*actual_speed, SPEED*delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, SPEED*delta)
+		velocity.z = move_toward(velocity.z, 0, SPEED*delta)
 	
 	potato.rotation_degrees.y += -input_dir.x*2
 	move_and_slide()
@@ -87,7 +100,8 @@ func kill_player()-> void:
 	animation_player.play("root|death")
 	screams.play()
 	
-	health -= 1
+	health -= 25
+	health = clamp(health,0,100)
 	healthbar.value = health
 	await animation_player.animation_finished
 	if health == 0:
@@ -111,7 +125,8 @@ func popupInst() -> void:
 	popupInst.set_text_value(infinite_rooms.current_room)
 	
 func increase_health() -> void:
-	health += 1
+	health += 20
+	health = clamp(health,0,100)
 	healthbar.value = health
 	
 	dead = true

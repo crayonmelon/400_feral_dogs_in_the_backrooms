@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=4 uid="uid://cmer4d3em7bhf"]
+[gd_scene load_steps=43 format=4 uid="uid://cmer4d3em7bhf"]
 
 [ext_resource type="Script" uid="uid://cgunjvbbh0wt1" path="res://floor.gd" id="1_cgngl"]
 [ext_resource type="Texture2D" uid="uid://cgojsh38dw81g" path="res://textures/wallpaper/wallpaper_color.png" id="2_7j7qi"]
@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://c2skuq1dcw8iw" path="res://models/floor/backrooms_wallpaper_color.png" id="8_8hon5"]
 [ext_resource type="PackedScene" uid="uid://jsvd207n2lkw" path="res://herb.tscn" id="12_24wwu"]
 [ext_resource type="Script" uid="uid://y5lngugojr2h" path="res://herb.gd" id="13_3rovh"]
+[ext_resource type="PackedScene" uid="uid://bure4f1ukk2ap" path="res://penis_inpector.glb" id="15_l8ph1"]
 
 [sub_resource type="Curve" id="Curve_04ji4"]
 _limits = [0.0, 100.0, 0.0, 1000.0]
@@ -444,8 +445,10 @@ mesh = SubResource("BoxMesh_qn07e")
 [node name="SpotLight3D" type="SpotLight3D" parent="LightFixture"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
 light_color = Color(1, 1, 0.662745, 1)
-light_energy = 16.0
+light_energy = 4.0
 light_indirect_energy = 1.11
+shadow_enabled = true
+shadow_blur = 3.828
 spot_range = 18.277
 spot_attenuation = 0.38
 spot_angle = 85.7469
@@ -476,3 +479,6 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetectorAreaForLove"]
 shape = SubResource("BoxShape3D_wd3ws")
 debug_color = Color(0, 0.627451, 0.490196, 1)
+
+[node name="penis_inpector" parent="." instance=ExtResource("15_l8ph1")]
+transform = Transform3D(0.677632, 0, -0.760076, 0, 1.01828, 0, 0.760076, 0, 0.677632, 0, 1.47107, 0)
